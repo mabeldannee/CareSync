@@ -1,18 +1,17 @@
-export function SkeletonCard({ className = '', style }) {
+export function SkeletonCard() {
   return (
-    <div
-      className={`glass-card overflow-hidden ${className}`}
-      style={style}
-      aria-hidden="true"
-    >
-      <div className="p-5 space-y-3">
-        <div className="skeleton h-3 w-1/3 rounded-full" />
-        <div className="skeleton h-5 w-2/3 rounded-full" />
-        <div className="skeleton h-3 w-1/2 rounded-full" />
-        <div className="pt-2 flex gap-2">
-          <div className="skeleton h-6 w-16 rounded-full" />
-          <div className="skeleton h-6 w-20 rounded-full" />
+    <div className="bg-[#0E221A] rounded-2xl border border-[rgba(255,255,255,0.06)] p-8 flex flex-col justify-between" style={{ minHeight: 256 }}>
+      <div className="space-y-4">
+        <div className="flex items-center justify-between">
+          <div className="skeleton w-24 h-6 rounded-full" />
+          <div className="skeleton w-16 h-5 rounded-full" />
         </div>
+        <div className="skeleton w-3/4 h-7 rounded-xl" />
+        <div className="skeleton w-1/2 h-5 rounded-lg" />
+      </div>
+      <div className="pt-4 border-t border-[rgba(255,255,255,0.06)] flex items-center justify-between mt-8">
+        <div className="skeleton w-20 h-4 rounded-md" />
+        <div className="skeleton w-16 h-4 rounded-md" />
       </div>
     </div>
   );
@@ -20,13 +19,9 @@ export function SkeletonCard({ className = '', style }) {
 
 export function SkeletonRow({ count = 3 }) {
   return (
-    <div className="scroll-row">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
       {Array.from({ length: count }).map((_, i) => (
-        <SkeletonCard
-          key={i}
-          className="flex-shrink-0"
-          style={{ width: 260, minHeight: 140 }}
-        />
+        <SkeletonCard key={i} />
       ))}
     </div>
   );
@@ -34,23 +29,9 @@ export function SkeletonRow({ count = 3 }) {
 
 export function SkeletonGrid({ count = 6 }) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
       {Array.from({ length: count }).map((_, i) => (
-        <SkeletonCard key={i} style={{ minHeight: 120 }} />
-      ))}
-    </div>
-  );
-}
-
-export function SkeletonText({ lines = 3, className = '' }) {
-  return (
-    <div className={`space-y-2 ${className}`} aria-hidden="true">
-      {Array.from({ length: lines }).map((_, i) => (
-        <div
-          key={i}
-          className="skeleton rounded-full"
-          style={{ height: 12, width: `${100 - i * 15}%` }}
-        />
+        <SkeletonCard key={i} />
       ))}
     </div>
   );

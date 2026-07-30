@@ -1,23 +1,24 @@
-const PALETTE = {
-  emerald:  { bg: 'rgba(62,142,126,0.15)',  text: '#52A896', border: 'rgba(62,142,126,0.3)' },
-  coral:    { bg: 'rgba(232,132,107,0.15)', text: '#E8846B', border: 'rgba(232,132,107,0.3)' },
-  amber:    { bg: 'rgba(212,169,106,0.15)', text: '#D4A96A', border: 'rgba(212,169,106,0.3)' },
-  warm:     { bg: 'rgba(139,134,128,0.15)', text: '#C4BDB4', border: 'rgba(139,134,128,0.3)' },
-  upcoming: { bg: 'rgba(62,142,126,0.15)',  text: '#52A896', border: 'rgba(62,142,126,0.25)' },
-  completed:{ bg: 'rgba(139,134,128,0.12)', text: '#8B8680', border: 'rgba(139,134,128,0.2)' },
-  cancelled:{ bg: 'rgba(232,132,107,0.15)', text: '#E8846B', border: 'rgba(232,132,107,0.3)' },
+const variants = {
+  primary: 'bg-[rgba(46,204,155,0.15)] text-[#2ECC9B] border border-[rgba(46,204,155,0.3)]',
+  success: 'bg-[rgba(46,204,155,0.15)] text-[#2ECC9B] border border-[rgba(46,204,155,0.3)]',
+  warning: 'bg-[rgba(212,169,106,0.15)] text-[#D4A96A] border border-[rgba(212,169,106,0.3)]',
+  coral: 'bg-[rgba(232,132,107,0.15)] text-[#E8846B] border border-[rgba(232,132,107,0.3)]',
+  emerald: 'bg-[rgba(46,204,155,0.15)] text-[#2ECC9B] border border-[rgba(46,204,155,0.3)]',
+  amber: 'bg-[rgba(212,169,106,0.15)] text-[#D4A96A] border border-[rgba(212,169,106,0.3)]',
+  warm: 'bg-[rgba(138,133,125,0.15)] text-[#8A857D] border border-[rgba(138,133,125,0.3)]',
+  default: 'bg-[rgba(138,133,125,0.15)] text-[#8A857D] border border-[rgba(138,133,125,0.3)]',
 };
 
-export function Badge({ children, variant = 'emerald', className = '' }) {
-  const p = PALETTE[variant] || PALETTE.emerald;
+export function Badge({ children, variant = 'default', className = '' }) {
+  const v = variants[variant] || variants.default;
+
   return (
     <span
       className={`
-        inline-flex items-center px-2.5 py-0.5 rounded-full
-        text-[11px] font-medium tracking-wide border
-        ${className}
+        inline-flex items-center justify-center px-4 py-1.5
+        rounded-full text-xs font-semibold uppercase tracking-wider
+        ${v} ${className}
       `}
-      style={{ backgroundColor: p.bg, color: p.text, borderColor: p.border }}
     >
       {children}
     </span>
@@ -25,10 +26,25 @@ export function Badge({ children, variant = 'emerald', className = '' }) {
 }
 
 export function StatusBadge({ status }) {
-  const variantMap = {
-    Upcoming: 'upcoming',
-    Completed: 'completed',
-    Cancelled: 'cancelled',
-  };
-  return <Badge variant={variantMap[status] || 'warm'}>{status}</Badge>;
+  let v = 'default';
+  if (status === 'Upcoming') v = 'primary';
+  if (status === 'Completed') v = 'success';
+  if (status === 'Cancelled') v = 'coral';
+
+  const dotColor = status === 'Upcoming' ? '#2ECC9B' :
+                   status === 'Completed' ? '#2ECC9B' :
+                   status === 'Cancelled' ? '#E8846B' : '#8A857D';
+
+  return (
+    <div className="flex items-center gap-2">
+      <span
+        className="w-2 h-2 rounded-full animate-pulse"
+        style={{
+          backgroundColor: dotColor,
+          boxShadow: `0 0 8px ${dotColor}`,
+        }}
+      />
+      <Badge variant={v}>{status}</Badge>
+    </div>
+  );
 }

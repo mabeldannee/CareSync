@@ -1,254 +1,266 @@
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TopBar } from '@/components/layout/TopBar';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { Card } from '@/components/ui/Card';
-import { EmptyState } from '@/components/ui/EmptyState';
-import { SkeletonGrid } from '@/components/ui/SkeletonCard';
 import { useMedicineStore } from '@/store/useMedicineStore';
 import { useAuthStore } from '@/store/useAuthStore';
 import { getMedicines, addMedicine, deleteMedicine } from '@/api/medicines';
 
+// ─── Constants ────────────────────────────────────────────────
 const TIME_GROUPS = [
-  { key: 'Morning',   label: 'Morning',   range: [5, 12],  icon: '🌅', color: '#D4A96A', bg: 'rgba(212,169,106,0.08)' },
-  { key: 'Afternoon', label: 'Afternoon', range: [12, 17], icon: '☀️',  color: '#E8846B', bg: 'rgba(232,132,107,0.08)' },
-  { key: 'Evening',   label: 'Evening',   range: [17, 21], icon: '🌇', color: '#52A896', bg: 'rgba(62,142,126,0.08)'  },
-  { key: 'Night',     label: 'Night',     range: [21, 5],  icon: '🌙', color: '#8B8680', bg: 'rgba(139,134,128,0.08)' },
+  { id: 'morning', label: 'Morning', range: [0, 11] },
+  { id: 'afternoon', label: 'Afternoon', range: [12, 16] },
+  { id: 'evening', label: 'Evening', range: [17, 20] },
+  { id: 'night', label: 'Night', range: [21, 23] },
 ];
 
-function getGroupForTime(timeStr) {
-  const h = parseInt(timeStr.split(':')[0]);
-  if (h >= 5  && h < 12) return 'Morning';
-  if (h >= 12 && h < 17) return 'Afternoon';
-  if (h >= 17 && h < 21) return 'Evening';
-  return 'Night';
-}
+function MedicineItem({ med }) {
+  const toggleTaken = useMedicineStore((s) => s.toggleTaken);
+  const isTaken = useMedicineStore((s) => s.isTaken(med.id));
+  const removeMedicine = useMedicineStore((s) => s.removeMedicine);
 
-// ─── Medicine item card ───────────────────────────────────────
-function MedicineItem({ med, onDelete }) {
-  const [confirming, setConfirming] = useState(false);
-  const [deleting, setDeleting]     = useState(false);
-
-  const handleDelete = async () => {
-    if (!confirming) { setConfirming(true); return; }
-    setDeleting(true);
-    await deleteMedicine(med.id).catch(() => {});
-    onDelete(med.id);
+  const handleDelete = async (e) => {
+    e.stopPropagation();
+    try {
+      await deleteMedicine(med.id);
+      removeMedicine(med.id);
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, x: -20, transition: { duration: 0.2 } }}
-      className="glass-card p-4 flex items-center gap-4"
+      exit={{ opacity: 0, scale: 0.95 }}
+      whileHover={{ scale: 1.01, y: -2 }}
+      onClick={() => toggleTaken(med.id)}
+      className="glass-card p-5 flex items-center justify-between cursor-pointer group transition-all duration-300"
+      style={{
+        opacity: isTaken ? 0.65 : 1,
+        borderColor: isTaken ? 'rgba(46,204,155,0.2)' : 'rgba(255,255,255,0.06)',
+        background: isTaken ? 'rgba(46,204,155,0.05)' : 'rgba(14,34,26,0.55)',
+      }}
     >
-      {/* Pill icon */}
-      <div
-        className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
-        style={{ background: 'rgba(232,132,107,0.12)', border: '1px solid rgba(232,132,107,0.2)' }}
-      >
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <rect x="4" y="1" width="8" height="10" rx="4" stroke="#E8846B" strokeWidth="1.3"/>
-          <line x1="4" y1="6" x2="12" y2="6" stroke="#E8846B" strokeWidth="1.3"/>
-          <line x1="8" y1="12" x2="8" y2="15" stroke="#E8846B" strokeWidth="1.3" strokeLinecap="round"/>
-          <line x1="6" y1="15" x2="10" y2="15" stroke="#E8846B" strokeWidth="1.3" strokeLinecap="round"/>
-        </svg>
+      <div className="flex items-center gap-4">
+        {/* Animated Checkbox */}
+        <div
+          className="w-7 h-7 rounded-full border-2 flex items-center justify-center transition-all duration-300 flex-shrink-0"
+          style={{
+            borderColor: isTaken ? '#2ECC9B' : 'rgba(255,255,255,0.15)',
+            background: isTaken ? '#2ECC9B' : 'transparent',
+          }}
+        >
+          <motion.svg
+            initial={false}
+            animate={{ scale: isTaken ? 1 : 0, opacity: isTaken ? 1 : 0 }}
+            width="12"
+            height="12"
+            viewBox="0 0 14 14"
+            fill="none"
+          >
+            <path d="M2.5 7l3 3 6-6" stroke="#060E0B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          </motion.svg>
+        </div>
+
+        <div>
+          <h4
+            className="text-lg font-semibold transition-all duration-200"
+            style={{
+              textDecoration: isTaken ? 'line-through' : 'none',
+              color: isTaken ? '#2ECC9B' : '#F0EDE6',
+            }}
+          >
+            {med.MedicineName}
+          </h4>
+          <div className="flex items-center gap-3 text-sm font-medium text-[#8A857D] mt-0.5">
+            <span>{med.Dosage}</span>
+            <span className="w-1 h-1 rounded-full bg-[rgba(255,255,255,0.15)]" />
+            <span className="flex items-center gap-1.5 text-[#2ECC9B]">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2.2" />
+                <path d="M12 6v6l4 2" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+              </svg>
+              {med.ReminderTime}
+            </span>
+          </div>
+        </div>
       </div>
 
-      <div className="flex-1 min-w-0">
-        <p className="text-sm text-[#EDE9E3] font-medium truncate">{med.MedicineName}</p>
-        <p className="text-xs text-[#8B8680] mt-0.5">{med.Dosage} · {med.Time}</p>
-      </div>
-
-      <motion.button
-        whileTap={{ scale: 0.9 }}
+      <button
         onClick={handleDelete}
-        disabled={deleting}
-        className="flex-shrink-0 text-xs px-3 py-1.5 rounded-[8px] transition-all duration-200 cursor-pointer"
-        style={{
-          background: confirming ? 'rgba(232,132,107,0.15)' : 'transparent',
-          color: confirming ? '#E8846B' : '#8B8680',
-          border: confirming ? '1px solid rgba(232,132,107,0.3)' : '1px solid transparent',
-        }}
-        aria-label={confirming ? 'Confirm delete' : 'Delete medicine'}
+        className="opacity-0 group-hover:opacity-100 p-2 text-[#8A857D] hover:text-[#E8846B] transition-colors"
+        aria-label="Delete medicine"
       >
-        {deleting ? '...' : confirming ? 'Confirm?' : '✕'}
-      </motion.button>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      </button>
     </motion.div>
   );
 }
 
-// ─── Time group section ───────────────────────────────────────
-function TimeGroup({ group, items, onDelete }) {
-  if (items.length === 0) return null;
-  return (
-    <div className="mb-8">
-      <div className="flex items-center gap-3 mb-3">
-        <div
-          className="px-3 py-1 rounded-full text-xs font-medium"
-          style={{ background: group.bg, color: group.color, border: `1px solid ${group.color}30` }}
-        >
-          {group.icon} {group.label}
-        </div>
-        <span className="text-xs text-[#8B8680]">{items.length} medicine{items.length !== 1 ? 's' : ''}</span>
-      </div>
-      <div className="space-y-2">
-        <AnimatePresence>
-          {items.map((med) => (
-            <MedicineItem key={med.id} med={med} onDelete={onDelete} />
-          ))}
-        </AnimatePresence>
-      </div>
-    </div>
-  );
-}
-
-// ─── Add form ─────────────────────────────────────────────────
-function AddMedicineForm({ onAdd, user }) {
-  const [open, setOpen]       = useState(false);
-  const [form, setForm]       = useState({ MedicineName: '', Dosage: '', Time: '08:00' });
-  const [errors, setErrors]   = useState({});
-  const [loading, setLoading] = useState(false);
-
-  const handleChange = (e) => {
-    setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
-    setErrors((p) => ({ ...p, [e.target.name]: '' }));
-  };
-
-  const validate = () => {
-    const errs = {};
-    if (!form.MedicineName.trim()) errs.MedicineName = 'Medicine name required';
-    if (!form.Dosage.trim()) errs.Dosage = 'Dosage required';
-    return errs;
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const errs = validate();
-    if (Object.keys(errs).length) { setErrors(errs); return; }
-    setLoading(true);
-    const data = { PatientName: user?.name || 'Patient', ...form };
-    const result = await addMedicine(data);
-    onAdd(result);
-    setForm({ MedicineName: '', Dosage: '', Time: '08:00' });
-    setLoading(false);
-    setOpen(false);
-  };
-
-  return (
-    <div className="mb-8">
-      <AnimatePresence>
-        {!open ? (
-          <motion.div key="btn" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <Button variant="primary" onClick={() => setOpen(true)} className="w-full sm:w-auto">
-              + Add medicine reminder
-            </Button>
-          </motion.div>
-        ) : (
-          <motion.div
-            key="form"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            className="glass-card p-5"
-          >
-            <h3 className="text-[15px] text-[#EDE9E3] mb-4" style={{ fontFamily: 'Fraunces, serif', fontWeight: 400 }}>
-              New medicine reminder
-            </h3>
-            <form onSubmit={handleSubmit} noValidate>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-                <Input
-                  label="Medicine name"
-                  name="MedicineName"
-                  id="med-name"
-                  value={form.MedicineName}
-                  onChange={handleChange}
-                  error={errors.MedicineName}
-                />
-                <Input
-                  label="Dosage (e.g. 500mg)"
-                  name="Dosage"
-                  id="med-dosage"
-                  value={form.Dosage}
-                  onChange={handleChange}
-                  error={errors.Dosage}
-                />
-                <div>
-                  <label htmlFor="med-time" className="block text-xs text-[#8B8680] font-medium uppercase tracking-wide mb-1.5 pl-1">
-                    Time
-                  </label>
-                  <input
-                    id="med-time"
-                    type="time"
-                    name="Time"
-                    value={form.Time}
-                    onChange={handleChange}
-                    className="
-                      w-full px-4 py-3 rounded-[14px] text-sm
-                      bg-[rgba(34,51,48,0.8)] border border-[rgba(251,249,246,0.1)]
-                      text-[#FBF9F6] focus:outline-none focus:border-[#3E8E7E]
-                      transition-colors duration-200
-                    "
-                    style={{ colorScheme: 'dark' }}
-                  />
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <Button type="submit" variant="primary" loading={loading}>Save reminder</Button>
-                <Button type="button" variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
-              </div>
-            </form>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-// ─── Page ─────────────────────────────────────────────────────
 export default function MedicineRemindersPage() {
   const user = useAuthStore((s) => s.user);
-  const { medicines, isLoading, setMedicines, setLoading, addMedicine: storeAdd, removeMedicine } =
-    useMedicineStore();
+  const { medicines, setMedicines, isLoading, setLoading, takenToday } = useMedicineStore();
+
+  const [showAdd, setShowAdd] = useState(false);
+  const [form, setForm] = useState({ name: '', dosage: '', time: '08:00' });
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     setLoading(true);
-    getMedicines().then(setMedicines).finally(() => setLoading(false));
+    getMedicines()
+      .then(setMedicines)
+      .finally(() => setLoading(false));
   }, []);
 
-  const grouped = TIME_GROUPS.map((group) => ({
-    ...group,
-    items: medicines.filter((m) => getGroupForTime(m.Time) === group.key),
-  }));
+  const handleAdd = async (e) => {
+    e.preventDefault();
+    if (!form.name || !form.dosage || !form.time) return;
 
-  const hasAny = medicines.length > 0;
+    setSubmitting(true);
+    try {
+      const newMed = await addMedicine({
+        PatientName: user?.name || 'Mabel',
+        MedicineName: form.name,
+        Dosage: form.dosage,
+        ReminderTime: form.time,
+      });
+      useMedicineStore.getState().addMedicine(newMed);
+      setForm({ name: '', dosage: '', time: '08:00' });
+      setShowAdd(false);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const getGroupedMedicines = () => {
+    const groups = { morning: [], afternoon: [], evening: [], night: [] };
+    medicines.forEach((med) => {
+      const h = parseInt(med.ReminderTime.split(':')[0]);
+      const g = TIME_GROUPS.find((grp) => h >= grp.range[0] && h <= grp.range[1]);
+      if (g) groups[g.id].push(med);
+    });
+    return groups;
+  };
+
+  const grouped = getGroupedMedicines();
+  const totalMeds = medicines.length;
+  const takenCount = takenToday.size;
+  const progressPercent = totalMeds === 0 ? 0 : Math.round((takenCount / totalMeds) * 100);
 
   return (
-    <div className="flex-1 flex flex-col min-h-0">
-      <TopBar
-        title="Medicine Reminders"
-        subtitle={`${medicines.length} reminder${medicines.length !== 1 ? 's' : ''} configured`}
-      />
+    <div className="flex-1 flex flex-col min-h-0 bg-[#060E0B]">
+      <TopBar title="Medicine Reminders" />
 
-      <main className="flex-1 overflow-y-auto px-8 py-6">
-        <AddMedicineForm onAdd={storeAdd} user={user} />
+      <main className="flex-1 overflow-y-auto p-6 sm:p-12 relative">
+        <div className="grain-overlay" aria-hidden="true" />
 
-        {isLoading ? (
-          <SkeletonGrid count={4} />
-        ) : !hasAny ? (
-          <EmptyState
-            type="medicines"
-            title="No medicine reminders yet"
-            message="Add your daily prescriptions above — we'll help you stay on track morning, noon, and night."
-          />
-        ) : (
-          grouped.map((g) => (
-            <TimeGroup key={g.key} group={g} items={g.items} onDelete={removeMedicine} />
-          ))
-        )}
+        <div className="max-w-4xl mx-auto relative z-10">
+          {/* Header & Progress */}
+          <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div>
+              <h2 className="text-4xl font-display font-medium text-[#F0EDE6] mb-3">Daily Regimen</h2>
+              <p className="text-[#8A857D] font-medium">
+                {takenCount} of {totalMeds} medicines taken today
+              </p>
+            </div>
+            <Button
+              variant={showAdd ? 'subtle' : 'primary'}
+              onClick={() => setShowAdd(!showAdd)}
+              className="flex-shrink-0"
+            >
+              {showAdd ? 'Cancel' : '+ Add Medicine'}
+            </Button>
+          </div>
+
+          <div className="mb-14 p-1 rounded-full bg-[rgba(255,255,255,0.04)] h-3">
+            <motion.div
+              initial={{ width: 0 }}
+              animate={{ width: `${progressPercent}%` }}
+              transition={{ duration: 1, type: 'spring' }}
+              className="h-full rounded-full bg-gradient-to-r from-[#1E8E6E] to-[#2ECC9B] shadow-[0_0_16px_rgba(46,204,155,0.4)]"
+            />
+          </div>
+
+          {/* Add Form */}
+          <AnimatePresence>
+            {showAdd && (
+              <motion.div
+                initial={{ opacity: 0, height: 0, marginBottom: 0 }}
+                animate={{ opacity: 1, height: 'auto', marginBottom: 40 }}
+                exit={{ opacity: 0, height: 0, marginBottom: 0 }}
+                className="overflow-hidden"
+              >
+                <form onSubmit={handleAdd} className="glass-card p-6 border border-[rgba(255,255,255,0.06)] bg-[rgba(10,26,20,0.8)]">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <Input
+                      label="Medicine Name"
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      placeholder="e.g. Vitamin D3"
+                      autoFocus
+                    />
+                    <Input
+                      label="Dosage"
+                      value={form.dosage}
+                      onChange={(e) => setForm({ ...form, dosage: e.target.value })}
+                      placeholder="e.g. 1000 IU"
+                    />
+                    <Input
+                      type="time"
+                      label="Time"
+                      value={form.time}
+                      onChange={(e) => setForm({ ...form, time: e.target.value })}
+                    />
+                  </div>
+                  <div className="flex justify-end">
+                    <Button type="submit" variant="primary" loading={submitting}>
+                      Save Reminder
+                    </Button>
+                  </div>
+                </form>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Medicine List */}
+          {isLoading ? (
+            <div className="text-[#8A857D] text-center py-12">Loading medicines...</div>
+          ) : totalMeds === 0 ? (
+            <div className="text-[#8A857D] text-center py-12 glass-card rounded-3xl">
+              No medicines scheduled. Click Add Medicine to start.
+            </div>
+          ) : (
+            <div className="space-y-12">
+              {TIME_GROUPS.map((group) => {
+                const meds = grouped[group.id];
+                if (meds.length === 0) return null;
+
+                return (
+                  <div key={group.id}>
+                    <div className="flex items-center justify-center gap-4 mb-6 w-full">
+                      <div className="h-[1px] flex-1 bg-[rgba(255,255,255,0.06)]" />
+                      <h3 className="text-lg font-display font-medium text-[#F0EDE6] tracking-widest uppercase">{group.label}</h3>
+                      <div className="h-[1px] flex-1 bg-[rgba(255,255,255,0.06)]" />
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <AnimatePresence>
+                        {meds.map((med) => (
+                          <MedicineItem key={med.id} med={med} />
+                        ))}
+                      </AnimatePresence>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </main>
     </div>
   );

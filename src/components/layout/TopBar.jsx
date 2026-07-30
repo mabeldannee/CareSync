@@ -30,107 +30,78 @@ export function TopBar({ title, subtitle }) {
   }, []);
 
   return (
-    <header
-      className="sticky top-0 z-30 px-8 py-4 flex items-center justify-between"
-      style={{
-        background: 'rgba(15,30,28,0.8)',
-        backdropFilter: 'blur(16px)',
-        borderBottom: '1px solid rgba(251,249,246,0.05)',
-      }}
-    >
-      <div>
-        {title && (
-          <h1
-            className="text-xl text-[#FBF9F6] leading-tight"
-            style={{ fontFamily: 'Fraunces, serif', fontWeight: 400 }}
+    <header className="sticky top-0 z-30 bg-[rgba(10,26,20,0.8)] backdrop-blur-md border-b border-[rgba(255,255,255,0.06)]">
+      <div className="max-w-[1400px] w-full mx-auto px-8 sm:px-12 py-8 flex items-center justify-between">
+        <div>
+          {title && (
+            <h1 className="text-4xl font-serif-display font-medium text-[#F0EDE6] tracking-tight">
+              {title}
+            </h1>
+          )}
+          {subtitle && (
+            <p className="text-base font-medium text-[#8A857D] mt-1">{subtitle}</p>
+          )}
+        </div>
+
+        <div className="flex items-center gap-4 relative" ref={menuRef}>
+          {/* User avatar & dropdown toggle */}
+          <button
+            onClick={() => setDropdownOpen((prev) => !prev)}
+            className="flex items-center gap-3 cursor-pointer rounded-full focus:outline-none hover:bg-[rgba(255,255,255,0.05)] p-1.5 transition-colors border border-[rgba(255,255,255,0.08)]"
+            aria-expanded={dropdownOpen}
+            aria-haspopup="true"
           >
-            {title}
-          </h1>
-        )}
-        {subtitle && (
-          <p className="text-xs text-[#8B8680] mt-0.5">{subtitle}</p>
-        )}
-      </div>
-
-      <div className="flex items-center gap-3 relative" ref={menuRef}>
-        {/* Quick logout button */}
-        <button
-          onClick={handleLogout}
-          className="
-            hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px]
-            text-xs font-medium text-[#8B8680] hover:text-[#E8846B]
-            bg-[rgba(251,249,246,0.04)] hover:bg-[rgba(232,132,107,0.1)]
-            border border-[rgba(251,249,246,0.08)] hover:border-[rgba(232,132,107,0.25)]
-            transition-all duration-200 cursor-pointer
-          "
-          aria-label="Log out"
-        >
-          <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
-            <path d="M7 2H3a1 1 0 00-1 1v12a1 1 0 001 1h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-            <path d="M12 5l4 4-4 4M16 9H7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-          <span>Log out</span>
-        </button>
-
-        {/* User avatar & dropdown toggle */}
-        <button
-          onClick={() => setDropdownOpen((prev) => !prev)}
-          className="flex items-center gap-2 cursor-pointer rounded-full focus:outline-none"
-          aria-expanded={dropdownOpen}
-          aria-haspopup="true"
-        >
-          <div
-            className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold flex-shrink-0 transition-transform duration-200 hover:scale-105"
-            style={{
-              background: 'linear-gradient(135deg, #3E8E7E 0%, #2D6B5E 100%)',
-              color: '#FBF9F6',
-              boxShadow: '0 0 12px rgba(62,142,126,0.3)',
-            }}
-            aria-label={`${user?.name || 'User'}'s avatar`}
-          >
-            {initials}
-          </div>
-        </button>
-
-        {/* Dropdown Menu */}
-        <AnimatePresence>
-          {dropdownOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: 8, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.95 }}
-              transition={{ duration: 0.15 }}
-              className="absolute right-0 top-11 w-48 py-2 rounded-[14px] glass-card shadow-2xl z-50 overflow-hidden"
+            <div
+              className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold flex-shrink-0"
               style={{
-                background: 'rgba(22,36,34,0.95)',
-                border: '1px solid rgba(251,249,246,0.1)',
-                backdropFilter: 'blur(20px)',
+                background: 'rgba(46, 204, 155, 0.2)',
+                color: '#2ECC9B',
+                border: '1px solid rgba(46, 204, 155, 0.3)',
               }}
             >
-              <div className="px-4 py-2 border-b border-[rgba(251,249,246,0.06)]">
-                <p className="text-xs text-[#52A896] uppercase tracking-wider font-semibold">Signed in as</p>
-                <p className="text-sm font-medium text-[#FBF9F6] truncate">{user?.name || 'Patient'}</p>
-                {user?.email && <p className="text-xs text-[#8B8680] truncate">{user.email}</p>}
-              </div>
+              {initials}
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-[#8A857D] mr-2">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </button>
 
-              <button
-                onClick={handleLogout}
-                className="
-                  w-full flex items-center gap-2.5 px-4 py-2.5 text-xs text-[#E8846B]
-                  hover:bg-[rgba(232,132,107,0.12)] transition-colors duration-150 cursor-pointer font-medium
-                "
+          {/* Dropdown Menu */}
+          <AnimatePresence>
+            {dropdownOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -4, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -4, scale: 0.98 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+                className="absolute right-0 top-14 w-64 rounded-2xl glass-card z-50 overflow-hidden shadow-2xl"
+                style={{ background: 'rgba(14, 34, 26, 0.95)', border: '1px solid rgba(255,255,255,0.06)' }}
               >
-                <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
-                  <path d="M7 2H3a1 1 0 00-1 1v12a1 1 0 001 1h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                  <path d="M12 5l4 4-4 4M16 9H7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-                <span>Log out</span>
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
+                <div className="px-6 py-5 border-b border-[rgba(255,255,255,0.06)]">
+                  <p className="text-base font-semibold text-[#F0EDE6] truncate leading-tight">{user?.name || 'Patient'}</p>
+                  <p className="text-xs text-[#8A857D] mt-1">{user?.email || 'patient@caresync.app'}</p>
+                </div>
+
+                <div className="p-2">
+                  <button
+                    onClick={handleLogout}
+                    className="
+                      w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm text-[#E8846B]
+                      hover:bg-[rgba(232,132,107,0.12)] transition-colors duration-150 cursor-pointer font-medium
+                    "
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                      <path d="M16 17l5-5-5-5M21 12H9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                    <span>Sign out</span>
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
     </header>
   );
 }
-
