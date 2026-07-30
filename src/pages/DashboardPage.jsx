@@ -19,8 +19,8 @@ import { getMedicines } from '@/api/medicines';
 function AppointmentCard({ appt }) {
   const dateObj = new Date(appt.Date);
   const dayName = dateObj.toLocaleDateString('en-US', { weekday: 'short' });
-  const dayNum  = dateObj.toLocaleDateString('en-US', { day: 'numeric' });
-  const month   = dateObj.toLocaleDateString('en-US', { month: 'short' });
+  const dayNum = dateObj.toLocaleDateString('en-US', { day: 'numeric' });
+  const month = dateObj.toLocaleDateString('en-US', { month: 'short' });
 
   const doctorInitials = appt.DoctorName
     ? appt.DoctorName.split(' ').filter((w) => w !== 'Dr.').map((w) => w[0]).join('').slice(0, 2)
@@ -93,8 +93,8 @@ function AppointmentCard({ appt }) {
 // ─── Dark Glass Medicine Card with Spring Checkmark ───────────
 function MedicineCard({ med }) {
   const toggleTaken = useMedicineStore((s) => s.toggleTaken);
-  const isTaken     = useMedicineStore((s) => s.isTaken(med.id));
-  const addToast    = useToastStore((s) => s.addToast);
+  const isTaken = useMedicineStore((s) => s.isTaken(med.id));
+  const addToast = useToastStore((s) => s.addToast);
 
   const handleToggle = () => {
     toggleTaken(med.id);
@@ -104,10 +104,11 @@ function MedicineCard({ med }) {
   };
 
   const timeLabel = () => {
+    if (!med.Time) return 'Anytime';
     const h = parseInt(med.Time.split(':')[0]);
-    if (h < 12)  return 'Morning';
-    if (h < 17)  return 'Afternoon';
-    if (h < 21)  return 'Evening';
+    if (h < 12) return 'Morning';
+    if (h < 17) return 'Afternoon';
+    if (h < 21) return 'Evening';
     return 'Night';
   };
 
@@ -167,7 +168,7 @@ function MedicineCard({ med }) {
           }}
         >
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-            <path d="M2 5l2 2 4-4" stroke="#2ECC9B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M2 5l2 2 4-4" stroke="#2ECC9B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </motion.div>
         {isTaken ? 'Completed' : 'Mark as taken'}
@@ -218,8 +219,8 @@ function WelcomeHero({ userName, nextAppointment, totalMeds, takenCount, onBook,
 // ─── Stat Metrics with Count-Up ───────────────────────────────
 function StatsMetrics({ appointments, medicines, takenToday }) {
   const upcomingCount = appointments.filter((a) => a.Status === 'Upcoming').length;
-  const totalMeds     = medicines.length;
-  const takenCount    = takenToday.size;
+  const totalMeds = medicines.length;
+  const takenCount = takenToday.size;
   const adherenceRate = totalMeds > 0 ? Math.round((takenCount / totalMeds) * 100) : 100;
 
   const stats = [
@@ -230,8 +231,8 @@ function StatsMetrics({ appointments, medicines, takenToday }) {
       accent: '#2ECC9B',
       icon: (
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <rect x="3" y="4" width="18" height="16" rx="4" stroke="currentColor" strokeWidth="2.2"/>
-          <path d="M3 10h18" stroke="currentColor" strokeWidth="2.2"/>
+          <rect x="3" y="4" width="18" height="16" rx="4" stroke="currentColor" strokeWidth="2.2" />
+          <path d="M3 10h18" stroke="currentColor" strokeWidth="2.2" />
         </svg>
       ),
     },
@@ -242,8 +243,8 @@ function StatsMetrics({ appointments, medicines, takenToday }) {
       accent: '#E8846B',
       icon: (
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <rect x="7" y="3" width="10" height="13" rx="5" stroke="currentColor" strokeWidth="2.2"/>
-          <path d="M7 9h10" stroke="currentColor" strokeWidth="2.2"/>
+          <rect x="7" y="3" width="10" height="13" rx="5" stroke="currentColor" strokeWidth="2.2" />
+          <path d="M7 9h10" stroke="currentColor" strokeWidth="2.2" />
         </svg>
       ),
     },
@@ -254,8 +255,8 @@ function StatsMetrics({ appointments, medicines, takenToday }) {
       accent: '#D4A96A',
       icon: (
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2.2"/>
-          <path d="M8 12l3 3 5-5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/>
+          <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2.2" />
+          <path d="M8 12l3 3 5-5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
         </svg>
       ),
     },
@@ -314,7 +315,7 @@ function SectionHeader({ title, actionLabel, onAction }) {
         >
           <span>{actionLabel}</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="transform transition-transform group-hover:translate-x-1">
-            <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
       )}
@@ -325,7 +326,7 @@ function SectionHeader({ title, actionLabel, onAction }) {
 // ─── Dashboard Page Component ─────────────────────────────────
 export default function DashboardPage() {
   const navigate = useNavigate();
-  const user     = useAuthStore((s) => s.user);
+  const user = useAuthStore((s) => s.user);
 
   const { appointments, isLoading: apptLoading, setAppointments, setLoading: setApptLoading } =
     useAppointmentStore();
@@ -345,8 +346,8 @@ export default function DashboardPage() {
   }, []);
 
   const upcomingAppts = appointments.filter((a) => a.Status === 'Upcoming');
-  const todayMeds     = medicines;
-  const userName      = user?.name?.split(' ')[0] || 'Patient';
+  const todayMeds = medicines;
+  const userName = user?.name?.split(' ')[0] || 'Patient';
 
   return (
     <div className="flex-1 flex flex-col min-h-0 bg-[#060E0B]">
