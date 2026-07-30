@@ -7,11 +7,11 @@ const NAV_ITEMS = [
     to: '/dashboard',
     label: 'Dashboard',
     icon: (
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-        <rect x="1" y="1" width="7" height="7" rx="2" stroke="currentColor" strokeWidth="1.5"/>
-        <rect x="10" y="1" width="7" height="7" rx="2" stroke="currentColor" strokeWidth="1.5"/>
-        <rect x="1" y="10" width="7" height="7" rx="2" stroke="currentColor" strokeWidth="1.5"/>
-        <rect x="10" y="10" width="7" height="7" rx="2" stroke="currentColor" strokeWidth="1.5"/>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <rect x="2" y="2" width="7" height="7" rx="2.5" stroke="currentColor" strokeWidth="1.6"/>
+        <rect x="11" y="2" width="7" height="7" rx="2.5" stroke="currentColor" strokeWidth="1.6"/>
+        <rect x="2" y="11" width="7" height="7" rx="2.5" stroke="currentColor" strokeWidth="1.6"/>
+        <rect x="11" y="11" width="7" height="7" rx="2.5" stroke="currentColor" strokeWidth="1.6"/>
       </svg>
     ),
   },
@@ -19,11 +19,11 @@ const NAV_ITEMS = [
     to: '/appointments/book',
     label: 'Book Appointment',
     icon: (
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-        <rect x="1" y="3" width="16" height="13" rx="2.5" stroke="currentColor" strokeWidth="1.5"/>
-        <path d="M1 7h16" stroke="currentColor" strokeWidth="1.5"/>
-        <path d="M5 1v4M13 1v4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-        <path d="M9 10v3M7.5 11.5h3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <rect x="2" y="3.5" width="16" height="14" rx="3" stroke="currentColor" strokeWidth="1.6"/>
+        <path d="M2 8h16" stroke="currentColor" strokeWidth="1.6"/>
+        <path d="M6 1.5v4M14 1.5v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+        <path d="M10 11.5v3M8.5 13h3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
       </svg>
     ),
   },
@@ -31,21 +31,21 @@ const NAV_ITEMS = [
     to: '/medicines',
     label: 'Medicines',
     icon: (
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-        <rect x="5.5" y="1" width="7" height="10" rx="3.5" stroke="currentColor" strokeWidth="1.5"/>
-        <path d="M5.5 6h7" stroke="currentColor" strokeWidth="1.5"/>
-        <path d="M3 15h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-        <path d="M6 12v3M12 12v3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <rect x="6.5" y="1.5" width="7" height="11" rx="3.5" stroke="currentColor" strokeWidth="1.6"/>
+        <path d="M6.5 7h7" stroke="currentColor" strokeWidth="1.6"/>
+        <path d="M3.5 16.5h13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+        <path d="M7 13.5v3M13 13.5v3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
       </svg>
     ),
   },
   {
     to: '/doctors',
-    label: 'Doctors',
+    label: 'Doctor Directory',
     icon: (
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-        <circle cx="9" cy="6" r="4" stroke="currentColor" strokeWidth="1.5"/>
-        <path d="M2 17c0-4 3-6 7-6s7 2 7 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <circle cx="10" cy="6.5" r="4" stroke="currentColor" strokeWidth="1.6"/>
+        <path d="M3 18.5c0-4.5 3.5-7 7-7s7 2.5 7 7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
       </svg>
     ),
   },
@@ -63,73 +63,91 @@ export function Sidebar() {
 
   return (
     <aside
-      className="fixed left-0 top-0 h-screen w-[220px] flex flex-col z-40"
+      className="fixed left-0 top-0 h-screen w-[260px] flex flex-col z-40"
       style={{
-        background: 'rgba(15,30,28,0.95)',
+        background: 'rgba(10, 22, 20, 0.95)',
         borderRight: '1px solid rgba(251,249,246,0.06)',
-        backdropFilter: 'blur(20px)',
+        backdropFilter: 'blur(28px)',
       }}
     >
       {/* Brand */}
-      <div className="px-6 pt-7 pb-6">
-        <div className="flex items-center gap-2.5">
+      <div className="px-7 pt-8 pb-7">
+        <div className="flex items-center gap-3">
           <div
-            className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0"
+            className="w-9 h-9 rounded-2xl flex items-center justify-center flex-shrink-0"
             style={{
               background: 'linear-gradient(135deg, #3E8E7E 0%, #52A896 100%)',
-              boxShadow: '0 0 12px rgba(62,142,126,0.4)',
+              boxShadow: '0 0 20px rgba(62,142,126,0.4)',
             }}
           >
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-              <path d="M6 1v10M1 6h10" stroke="#FBF9F6" strokeWidth="2" strokeLinecap="round"/>
+            <svg width="14" height="14" viewBox="0 0 12 12" fill="none">
+              <path d="M6 1v10M1 6h10" stroke="#FBF9F6" strokeWidth="2.2" strokeLinecap="round"/>
             </svg>
           </div>
-          <span
-            className="text-[17px] tracking-tight text-[#FBF9F6]"
-            style={{ fontFamily: 'Fraunces, serif', fontWeight: 400 }}
-          >
-            CareSync
-          </span>
+          <div>
+            <span
+              className="text-xl tracking-tight text-[#FBF9F6] block leading-tight"
+              style={{ fontFamily: 'Fraunces, serif', fontWeight: 400 }}
+            >
+              CareSync
+            </span>
+            <span className="text-[10px] text-[#52A896] uppercase tracking-[0.18em] font-semibold">
+              Boutique Health
+            </span>
+          </div>
         </div>
-        <p className="text-[11px] text-[#8B8680] mt-1 pl-[36px] tracking-wide">
-          Your health, synchronized
-        </p>
       </div>
 
-      {/* Patient greeting */}
+      {/* Patient Profile Card */}
       {user && (
-        <div
-          className="mx-4 mb-5 px-4 py-3 rounded-[14px]"
-          style={{ background: 'rgba(62,142,126,0.08)', border: '1px solid rgba(62,142,126,0.15)' }}
-        >
-          <p className="text-[10px] text-[#52A896] uppercase tracking-wider font-medium mb-0.5">Patient</p>
-          <p className="text-sm text-[#FBF9F6] font-medium truncate">{user.name}</p>
+        <div className="px-5 mb-6">
+          <div
+            className="px-4 py-3.5 rounded-[16px] flex items-center gap-3"
+            style={{
+              background: 'rgba(62,142,126,0.08)',
+              border: '1px solid rgba(62,142,126,0.16)',
+            }}
+          >
+            <div
+              className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold text-[#FBF9F6] flex-shrink-0"
+              style={{ background: 'linear-gradient(135deg, #3E8E7E, #2A665A)' }}
+            >
+              {user.name ? user.name[0].toUpperCase() : 'P'}
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-[10px] text-[#52A896] uppercase tracking-wider font-semibold">Patient</p>
+              <p className="text-sm text-[#FBF9F6] font-medium truncate leading-snug">{user.name}</p>
+            </div>
+          </div>
         </div>
       )}
 
-      {/* Nav */}
-      <nav className="flex-1 px-3 space-y-1" aria-label="Main navigation">
+      {/* Navigation Links */}
+      <nav className="flex-1 px-4 space-y-1.5" aria-label="Main navigation">
+        <p className="px-3 pb-2 text-[10px] text-[#8B8680] uppercase tracking-[0.2em] font-semibold">
+          Menu
+        </p>
         {NAV_ITEMS.map((item) => (
           <NavLink key={item.to} to={item.to} end={item.to === '/dashboard'}>
             {({ isActive }) => (
               <motion.div
-                whileHover={{ x: 2 }}
+                whileHover={{ x: 3 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 20 }}
                 className={`
-                  flex items-center gap-3 px-3 py-2.5 rounded-[12px]
+                  flex items-center gap-3.5 px-3.5 py-3 rounded-[14px]
                   text-sm transition-all duration-200 cursor-pointer
                   ${isActive
-                    ? 'bg-[rgba(62,142,126,0.18)] text-[#52A896]'
+                    ? 'bg-[rgba(62,142,126,0.18)] text-[#52A896] font-medium shadow-[inset_0_1px_0_rgba(251,249,246,0.05)]'
                     : 'text-[#8B8680] hover:text-[#EDE9E3] hover:bg-[rgba(251,249,246,0.04)]'}
                 `}
               >
-                <span className={isActive ? 'text-[#52A896]' : 'text-current'}>{item.icon}</span>
+                <span className={isActive ? 'text-[#52A896]' : 'text-[#8B8680]'}>{item.icon}</span>
                 <span className="font-medium">{item.label}</span>
                 {isActive && (
                   <motion.div
                     layoutId="nav-indicator"
-                    className="ml-auto w-1 h-4 rounded-full"
-                    style={{ background: '#3E8E7E' }}
+                    className="ml-auto w-1.5 h-4 rounded-full"
+                    style={{ background: '#3E8E7E', boxShadow: '0 0 10px rgba(62,142,126,0.8)' }}
                   />
                 )}
               </motion.div>
@@ -138,20 +156,21 @@ export function Sidebar() {
         ))}
       </nav>
 
-      {/* Logout */}
-      <div className="px-3 pb-6">
+      {/* Logout button */}
+      <div className="px-4 pb-7">
         <button
           onClick={handleLogout}
           className="
-            w-full flex items-center gap-3 px-3 py-2.5 rounded-[12px]
-            text-sm text-[#8B8680] hover:text-[#E8846B] hover:bg-[rgba(232,132,107,0.06)]
-            transition-all duration-200 cursor-pointer
+            w-full flex items-center gap-3 px-3.5 py-3 rounded-[14px]
+            text-sm text-[#8B8680] hover:text-[#E8846B] hover:bg-[rgba(232,132,107,0.08)]
+            border border-transparent hover:border-[rgba(232,132,107,0.2)]
+            transition-all duration-200 cursor-pointer font-medium
           "
           aria-label="Log out"
         >
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-            <path d="M7 2H3a1 1 0 00-1 1v12a1 1 0 001 1h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-            <path d="M12 5l4 4-4 4M16 9H7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M7 2H3a1 1 0 00-1 1v12a1 1 0 001 1h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+            <path d="M12 5l4 4-4 4M16 9H7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
           <span>Log out</span>
         </button>

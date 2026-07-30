@@ -14,15 +14,16 @@ function ProtectedLayout() {
   if (!isLoggedIn) return <Navigate to="/login" replace />;
 
   return (
-    <div className="flex min-h-screen" style={{ background: '#0F1E1C' }}>
-      {/* Grain texture overlay */}
+    <div className="flex min-h-screen relative overflow-hidden" style={{ background: '#0A1614' }}>
+      {/* Ambient background lighting & grain texture overlay */}
+      <div className="ambient-bg" aria-hidden="true" />
       <div className="grain-overlay" aria-hidden="true" />
 
       {/* Sidebar */}
       <Sidebar />
 
       {/* Main content area */}
-      <div className="flex-1 flex flex-col min-h-screen" style={{ marginLeft: 220 }}>
+      <div className="flex-1 flex flex-col min-h-screen relative z-10" style={{ marginLeft: 260 }}>
         <Outlet />
       </div>
     </div>
